@@ -1,0 +1,24 @@
+name: build
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet restore
+      - name: diagnostico
+        if: always()
+        run: |
+          ls ~/.nuget/packages | grep -i amongus || echo "PACOTE AMONGUS NAO RESTAURADO"
+          find ~/.nuget/packages/amongus.gamelibs.steam -maxdepth 3 | head -40
+      - run: dotnet build -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SilentKiller
+          path: bin/Release/net6.0/SilentKiller.dll
