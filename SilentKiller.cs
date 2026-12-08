@@ -22,7 +22,7 @@ public class Plugin : BasePlugin
 
     public override void Load()
     {
-        Harmony.PatchAll();
+        new Harmony("com.seucanal.silentkiller").PatchAll();
         Log.LogInfo("SilentKiller carregado.");
     }
 }
