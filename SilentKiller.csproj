@@ -6,7 +6,7 @@
     <AssemblyName>SilentKiller</AssemblyName>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <GameVersion>2026.12.1</GameVersion>
+    <GameVersion>2026.9.29</GameVersion>
     <NuGetPackageRoot Condition="'$(NuGetPackageRoot)' == ''">$(HOME)/.nuget/packages/</NuGetPackageRoot>
     <GameLibs>$(NuGetPackageRoot)amongus.gamelibs.steam/$(GameVersion)/build/</GameLibs>
   </PropertyGroup>
