@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>SilentKiller</AssemblyName>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <GameVersion>2026.9.29</GameVersion>
+    <NuGetPackageRoot Condition="'$(NuGetPackageRoot)' == ''">$(HOME)/.nuget/packages/</NuGetPackageRoot>
+    <GameLibs>$(NuGetPackageRoot)amongus.gamelibs.steam/$(GameVersion)/build/</GameLibs>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" PrivateAssets="all" />
+    <PackageReference Include="AmongUs.GameLibs.Steam" Version="$(GameVersion)" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Referencia todas as DLLs do jogo que o mod precisa (nomes exatos variam entre versões) -->
+  <ItemGroup>
+    <Reference Include="$(GameLibs)Assembly-CSharp.dll" />
+    <Reference Include="$(GameLibs)Il2Cpp*.dll" Exclude="$(GameLibs)Il2CppInterop*.dll" />
+    <Reference Include="$(GameLibs)UnityEngine*.dll" />
+  </ItemGroup>
+
+</Project>
